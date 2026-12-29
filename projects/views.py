@@ -1,8 +1,8 @@
 from django.http import HttpRequest
-from django.http import HttpResponseBadRequest
 from django.shortcuts import render, redirect
 from django.views.generic import ListView
 from rest_framework import generics as rest_generics
+from rest_framework.filters import OrderingFilter
 from drf_spectacular.utils import extend_schema
 from .models import *
 from .serializers import *
@@ -14,6 +14,9 @@ import time
 class ProjectsListView(rest_generics.ListAPIView):
     serializer_class = ProjectSerializer
     queryset = Project.objects.all()
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["date_completed", "date_created", "status", "is_favorite"]
+    ordering = ["-date_created"]
     pagination_class = None
 
 @extend_schema(tags=['Projects'])
